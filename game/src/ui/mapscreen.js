@@ -23,7 +23,7 @@ export function nodePosition(node, depths) {
 }
 
 function nodeRadius(node) {
-  return node.type === 'boss' ? 26 : 19;
+  return node.type === 'boss' ? 30 : 22;
 }
 
 /** One edge, as a flat S-curve. */
@@ -123,8 +123,8 @@ export function drawMap(ctx, state) {
       const walked = node.cleared && target.visited;
       const open = node.id === run.nodeId && availableIds.includes(target.id);
       drawEdge(ctx, from, to, {
-        color: walked ? 'rgba(255,207,92,0.8)' : open ? 'rgba(83,217,140,0.85)' : 'rgba(96,140,174,0.3)',
-        width: walked || open ? 3 : 2,
+        color: walked ? 'rgba(255,207,92,0.85)' : open ? 'rgba(83,217,140,0.9)' : 'rgba(118,166,202,0.42)',
+        width: walked || open ? 3.4 : 2.4,
         dash: open ? [7, 5] : null,
       });
     }
